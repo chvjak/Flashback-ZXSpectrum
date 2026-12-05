@@ -296,7 +296,7 @@ class Plus3 {
   <section id="whats-new">
     <h2>What&rsquo;s New</h2>
     <ul class="facts">
-      <li><strong>Level 3 &middot; Death Tower.</strong> Ride seven lifts through 32 rooms, trigger sensor doors and face replicants, flying spheres, mines and turrets. The level opens with the taxi ride.</li>
+      <li><strong>Level 3 &middot; Death Tower.</strong> Ride seven lifts through 32 rooms, trigger sensor doors and face replicants, flying spheres, mines and turrets. The taxi opening and complete closing movie use the updated colour tuning.</li>
       <li><strong>Level 1 &middot; The Jungle.</strong> Pickup and interaction movies now play their music. Switches beep, doors and mines have distinct sounds, and Conrad can catch a ledge at the top of a long jump or roll with his gun drawn.</li>
     </ul>
   </section>
@@ -360,7 +360,7 @@ class Plus3 {
   try { new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); }
   catch (e) { say('This browser blocks WebAssembly, so the emulator cannot run. (' + e.message + ')', true); return; }
 
-  const FILES = {"plus3.wasm": "plus3.wasm?v=f164bb01288f", "plus3-0.rom": "plus3-0.rom?v=841d54545c74", "plus3-1.rom": "plus3-1.rom?v=6d6ccab28f25", "plus3-2.rom": "plus3-2.rom?v=c5590212a269", "plus3-3.rom": "plus3-3.rom?v=8ec5cb9fd7ec", "flashback-l1.dsk": "flashback-l1.dsk?v=4121b002fb73", "flashback-l3.dsk": "flashback-l3.dsk?v=72183a374ef7"};               // name -> its URL with a version (tools/site.py)
+  const FILES = {"plus3.wasm": "plus3.wasm?v=f164bb01288f", "plus3-0.rom": "plus3-0.rom?v=841d54545c74", "plus3-1.rom": "plus3-1.rom?v=6d6ccab28f25", "plus3-2.rom": "plus3-2.rom?v=c5590212a269", "plus3-3.rom": "plus3-3.rom?v=8ec5cb9fd7ec", "flashback-l1.dsk": "flashback-l1.dsk?v=4121b002fb73", "flashback-l3.dsk": "flashback-l3.dsk?v=cbd72af8b687"};               // name -> its URL with a version (tools/site.py)
   const SYMS = {"l1": {"tick_count": 43081, "cur_room": 43086}, "l3": {"tick_count": 42621, "cur_room": 42626}};                 // level -> engine variables the status line shows
   const get = async name => {
     const r = await fetch(FILES[name]);
