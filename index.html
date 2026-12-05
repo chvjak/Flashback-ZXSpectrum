@@ -329,7 +329,7 @@ class Plus3 {
     <ul class="facts">
       <li>Levels 1 (the jungle) and 3 (the Death Tower) on a ZX Spectrum +3. A Z80 engine runs Conrad&rsquo;s movement from the original DOS state tables.</li>
       <li>All 26 jungle rooms and 32 Death Tower rooms, each the original picture fitted to the Spectrum&rsquo;s two colours per 8&times;8 cell. 128K cannot hold a level, so each is a 720K +3 disk: the +3 boots it from its Loader menu and the engine reads each room off the disk as Conrad enters it. The machine here is an emulated +3 whose drive turns the disk in real time, so the loading is a real +3&rsquo;s (<em>Fast disk</em> speeds it up).</li>
-      <li>The room data is built from the freely distributed 1993 PC demo of Flashback. The opening and exit films are separate preconverted assets, so they can play from RAM with their music.</li>
+      <li>The Jungle uses the 1993 PC demo data. Death Tower uses the same tuned DOS room artwork as the local build. The opening and exit films play from RAM with their music.</li>
     </ul>
     <h3>In the jungle</h3>
     <ul class="facts">
@@ -348,7 +348,7 @@ class Plus3 {
   </section>
 
   <footer>
-    <p>Flashback &copy; 1992 Delphine Software. This is an unofficial fan port, not affiliated with or endorsed by the rights holders; its room data comes from the game&rsquo;s free PC demo, with the films supplied as separate preconverted assets. Behaviour derived with <a href="https://github.com/cyxx/REminiscence">REminiscence</a>.</p>
+    <p>Flashback &copy; 1992 Delphine Software. This is an unofficial fan port, not affiliated with or endorsed by the rights holders; its levels are converted from the original DOS game. Behaviour derived with <a href="https://github.com/cyxx/REminiscence">REminiscence</a>.</p>
     <p>The emulator is <a href="https://github.com/Dotneteer/kliveide">Klive IDE</a>&rsquo;s ZX Spectrum +3 core with a floppy controller modelled on <a href="https://fuse-emulator.sourceforge.net/">Fuse</a>&rsquo;s, under the GPL (<a href="https://github.com/chvjak/Flashback-ZXSpectrum/tree/main/emulator">its source</a>). The display filters are in the spirit of Fuse&rsquo;s TV scalers. +3 ROMs &copy; Amstrad, who allow their distribution with emulators. Visits are counted, without cookies, by Cloudflare Web Analytics.</p>
   </footer>
 </main>
@@ -360,7 +360,7 @@ class Plus3 {
   try { new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); }
   catch (e) { say('This browser blocks WebAssembly, so the emulator cannot run. (' + e.message + ')', true); return; }
 
-  const FILES = {"plus3.wasm": "plus3.wasm?v=f164bb01288f", "plus3-0.rom": "plus3-0.rom?v=841d54545c74", "plus3-1.rom": "plus3-1.rom?v=6d6ccab28f25", "plus3-2.rom": "plus3-2.rom?v=c5590212a269", "plus3-3.rom": "plus3-3.rom?v=8ec5cb9fd7ec", "flashback-l1.dsk": "flashback-l1.dsk?v=4121b002fb73", "flashback-l3.dsk": "flashback-l3.dsk?v=b7e19eba859b"};               // name -> its URL with a version (tools/site.py)
+  const FILES = {"plus3.wasm": "plus3.wasm?v=f164bb01288f", "plus3-0.rom": "plus3-0.rom?v=841d54545c74", "plus3-1.rom": "plus3-1.rom?v=6d6ccab28f25", "plus3-2.rom": "plus3-2.rom?v=c5590212a269", "plus3-3.rom": "plus3-3.rom?v=8ec5cb9fd7ec", "flashback-l1.dsk": "flashback-l1.dsk?v=4121b002fb73", "flashback-l3.dsk": "flashback-l3.dsk?v=72183a374ef7"};               // name -> its URL with a version (tools/site.py)
   const SYMS = {"l1": {"tick_count": 43081, "cur_room": 43086}, "l3": {"tick_count": 42621, "cur_room": 42626}};                 // level -> engine variables the status line shows
   const get = async name => {
     const r = await fetch(FILES[name]);

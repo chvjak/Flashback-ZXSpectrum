@@ -8,8 +8,8 @@ for a ZX Spectrum +3 (`.dsk`) or Pentagon 128 with TR-DOS (`.trd`). Each level
 boots independently. On the +3, use an 80-track double-sided drive A and
 select **Loader**. On the Pentagon, enter TR-DOS and type `RUN`.
 
-The level layouts and room artwork in this release use the 1993 PC demo.
-The opening and ending movies use Spectrum conversions from the companion
+The Jungle uses the 1993 PC demo data. Death Tower preserves the locally
+tuned DOS room artwork. The opening and ending movies use conversions from the companion
 Flashback-Intro project. The browser loads the selected disk from this
 repository. Emulator sources and licences are in `emulator/`. The +3 ROMs
 are copyright Amstrad and distributed with the emulator.
