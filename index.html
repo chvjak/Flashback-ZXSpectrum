@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flashback ZX</title>
-<meta name="description" content="Flashback (1992) on an emulated ZX Spectrum +3, booting its own 720K disk in the browser.">
+<meta name="description" content="Flashback (1992) Levels 1 and 3 on an emulated ZX Spectrum +3, booting their own 720K disks in the browser.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   :root {
@@ -59,6 +59,8 @@
   #status { color: var(--muted); min-height: 1.5em; }
   #status.error { color: var(--error); }
   .buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+  .levels { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+  .levels span { color: var(--muted); font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase; }
   button, select {
     font: 500 13px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.04em; color: var(--text);
     background: var(--key-bg); border: 1px solid var(--key-edge); border-bottom-width: 3px; border-radius: 4px; padding: 8px 12px; cursor: pointer;
@@ -251,6 +253,12 @@ class Plus3 {
     <div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </header>
 
+  <nav class="levels" aria-label="Choose a level">
+    <span>Play</span>
+    <a id="l1" href="#l1">Level 1 &middot; Jungle</a>
+    <a id="l3" href="#l3">Level 3 &middot; Death Tower</a>
+  </nav>
+
   <section class="set">
     <div class="screen-row">
       <div class="screen-col">
@@ -269,7 +277,7 @@ class Plus3 {
           <span id="status" role="status">Loading the emulator&hellip;</span>
           <span class="buttons">
             <button id="sound" type="button" aria-pressed="false" title="the AY (the browser wants a click first)">Sound off</button>
-            <button id="disk-speed" type="button" aria-pressed="true" title="while the disk loads (the interrupts off), run the machine ten times as fast">Fast disk</button>
+            <button id="disk-speed" type="button" aria-pressed="true" title="speed up disk loading; turn this off to watch the drive at real speed">Fast disk</button>
             <button id="fullscreen" type="button">Fullscreen</button>
             <button id="restart" type="button">Restart</button>
           </span>
@@ -285,11 +293,19 @@ class Plus3 {
     </div>
   </section>
 
+  <section id="whats-new">
+    <h2>What&rsquo;s New</h2>
+    <ul class="facts">
+      <li><strong>Level 3 &middot; Death Tower.</strong> Ride seven lifts through 32 rooms, trigger sensor doors and face replicants, flying spheres, mines and turrets. The level opens with the taxi ride.</li>
+      <li><strong>Level 1 &middot; The Jungle.</strong> Pickup and interaction movies now play their music. Switches beep, doors and mines have distinct sounds, and Conrad can catch a ledge at the top of a long jump or roll with his gun drawn.</li>
+    </ul>
+  </section>
+
   <section>
     <h2>Keys</h2>
     <div class="keys">
       <table>
-        <tr><td><kbd>O</kbd><kbd>P</kbd></td><td>walk left / right</td></tr>
+        <tr><td><kbd>O</kbd><kbd>P</kbd></td><td>walk left / right. With the gun drawn, press once to face that way, then press the same key again to roll and stay crouched.</td></tr>
         <tr><td><kbd>Q</kbd><kbd>A</kbd></td><td>jump up (held under a ledge: climb onto it) / crouch</td></tr>
         <tr><td><kbd>ENTER</kbd></td><td>draw / holster the gun &mdash; with the gun out Conrad cannot walk, but he can still roll</td></tr>
         <tr><td><kbd>I</kbd></td><td>the next item becomes the current one (top right)</td></tr>
@@ -311,15 +327,14 @@ class Plus3 {
   <section>
     <h2>What this is</h2>
     <ul class="facts">
-      <li>Flashback&rsquo;s first level on a ZX Spectrum +3. Conrad runs on the DOS game&rsquo;s own state tables, interpreted by a Z80 engine, move for move as the original.</li>
-      <li>All 26 jungle rooms, each the original picture fitted to the Spectrum&rsquo;s two colours per 8&times;8 cell. 128K cannot hold a level, so the level is a 720K +3 disk: the +3 boots it from its Loader menu and the engine reads each room off the disk as Conrad enters it. The machine here is an emulated +3 whose drive turns the disk in real time, so the loading is a real +3&rsquo;s (<em>Fast disk</em> speeds it up).</li>
-      <li>The disk is built from the freely distributed 1993 PC demo of Flashback, whose first level is the whole jungle.</li>
+      <li>Levels 1 (the jungle) and 3 (the Death Tower) on a ZX Spectrum +3. A Z80 engine runs Conrad&rsquo;s movement from the original DOS state tables.</li>
+      <li>All 26 jungle rooms and 32 Death Tower rooms, each the original picture fitted to the Spectrum&rsquo;s two colours per 8&times;8 cell. 128K cannot hold a level, so each is a 720K +3 disk: the +3 boots it from its Loader menu and the engine reads each room off the disk as Conrad enters it. The machine here is an emulated +3 whose drive turns the disk in real time, so the loading is a real +3&rsquo;s (<em>Fast disk</em> speeds it up).</li>
+      <li>The room data is built from the freely distributed 1993 PC demo of Flashback. The opening and exit films are separate preconverted assets, so they can play from RAM with their music.</li>
     </ul>
-    <h3>In the level</h3>
+    <h3>In the jungle</h3>
     <ul class="facts">
       <li><strong>Objects.</strong> The items lie where the original puts them &mdash; the holocube, the cartridge, a key, stones, the teleporter, credits &mdash; and the inventory starts with the gun, the shield and some credits. Locks, the switch, the generators and the force-field bridge work, as do the four doors and the five lifts: their floor sensors call them, and <kbd>1</kbd> / <kbd>2</kbd> call the lifts on screen up / down as a helper. The wounded man and the old man talk and hand things over. The level&rsquo;s exit plays the fall down the shaft.</li>
       <li><strong>Enemies.</strong> The guards spot Conrad, aim and shoot, standing or crouched; each takes three hits.</li>
-      <li><strong>Conrad cannot die (yet).</strong> A hit knocks him back, but he gets up every time. Walking off the edge of the built world puts him back at the start.</li>
       <li><strong>No saving yet.</strong> The save station is there, but there is nothing to restore; <em>Restart</em> starts the level over.</li>
     </ul>
     <p class="note">Found a bug, or something that plays differently from the original? Please <a href="https://github.com/chvjak/Flashback-ZXSpectrum/issues">open an issue</a>.</p>
@@ -328,11 +343,12 @@ class Plus3 {
   <section>
     <h2>The disks</h2>
     <p style="margin: 0; max-width: 66ch;"><a href="https://github.com/chvjak/Flashback-ZXSpectrum/releases/latest/download/flashback-l1.dsk">flashback-l1.dsk</a> for a +3: any +3 emulator, or a real +3 with an 80-track double-sided drive A (the 3.5&Prime; upgrade; a drive setting in Fuse, ZEsarUX and the like). Insert it and pick Loader.</p>
-    <p style="margin: 12px 0 0; max-width: 66ch;"><a href="https://github.com/chvjak/Flashback-ZXSpectrum/releases/latest/download/flashback-l1.trd">flashback-l1.trd</a> for a Pentagon 128, or any 128K with a Beta&nbsp;128 interface and TR-DOS: 640K, 80 tracks both sides; in TR-DOS, <code>RUN</code>. The same game; this page plays the +3 one.</p>
+    <p style="margin: 12px 0 0; max-width: 66ch;"><a href="https://github.com/chvjak/Flashback-ZXSpectrum/releases/latest/download/flashback-l3.dsk">flashback-l3.dsk</a> is the same +3 format for Level 3 &middot; Death Tower.</p>
+    <p style="margin: 12px 0 0; max-width: 66ch;"><a href="https://github.com/chvjak/Flashback-ZXSpectrum/releases/latest/download/flashback-l1.trd">flashback-l1.trd</a> for a Pentagon 128, or any 128K with a Beta&nbsp;128 interface and TR-DOS: 640K, 80 tracks both sides; in TR-DOS, <code>RUN</code>. <a href="https://github.com/chvjak/Flashback-ZXSpectrum/releases/latest/download/flashback-l3.trd">flashback-l3.trd</a> is the Level 3 disk. The page plays the +3 disks. In standalone Fuse, disable Fastloading so the opening films play correctly.</p>
   </section>
 
   <footer>
-    <p>Flashback &copy; 1992 Delphine Software. This is an unofficial fan port, not affiliated with or endorsed by the rights holders; its data comes from the game&rsquo;s free PC demo. Behaviour derived with <a href="https://github.com/cyxx/REminiscence">REminiscence</a>.</p>
+    <p>Flashback &copy; 1992 Delphine Software. This is an unofficial fan port, not affiliated with or endorsed by the rights holders; its room data comes from the game&rsquo;s free PC demo, with the films supplied as separate preconverted assets. Behaviour derived with <a href="https://github.com/cyxx/REminiscence">REminiscence</a>.</p>
     <p>The emulator is <a href="https://github.com/Dotneteer/kliveide">Klive IDE</a>&rsquo;s ZX Spectrum +3 core with a floppy controller modelled on <a href="https://fuse-emulator.sourceforge.net/">Fuse</a>&rsquo;s, under the GPL (<a href="https://github.com/chvjak/Flashback-ZXSpectrum/tree/main/emulator">its source</a>). The display filters are in the spirit of Fuse&rsquo;s TV scalers. +3 ROMs &copy; Amstrad, who allow their distribution with emulators. Visits are counted, without cookies, by Cloudflare Web Analytics.</p>
   </footer>
 </main>
@@ -344,8 +360,8 @@ class Plus3 {
   try { new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); }
   catch (e) { say('This browser blocks WebAssembly, so the emulator cannot run. (' + e.message + ')', true); return; }
 
-  const FILES = {"plus3.wasm": "plus3.wasm?v=f164bb01288f", "plus3-0.rom": "plus3-0.rom?v=841d54545c74", "plus3-1.rom": "plus3-1.rom?v=6d6ccab28f25", "plus3-2.rom": "plus3-2.rom?v=c5590212a269", "plus3-3.rom": "plus3-3.rom?v=8ec5cb9fd7ec", "flashback-l1.dsk": "flashback-l1.dsk?v=297f81a1cab5"};               // name -> its URL with a version (tools/site.py)
-  const SYMS = {"tick_count": 45668, "cur_room": 45673};                 // engine variables the status line shows
+  const FILES = {"plus3.wasm": "plus3.wasm?v=f164bb01288f", "plus3-0.rom": "plus3-0.rom?v=841d54545c74", "plus3-1.rom": "plus3-1.rom?v=6d6ccab28f25", "plus3-2.rom": "plus3-2.rom?v=c5590212a269", "plus3-3.rom": "plus3-3.rom?v=8ec5cb9fd7ec", "flashback-l1.dsk": "flashback-l1.dsk?v=4121b002fb73", "flashback-l3.dsk": "flashback-l3.dsk?v=b7e19eba859b"};               // name -> its URL with a version (tools/site.py)
+  const SYMS = {"l1": {"tick_count": 43081, "cur_room": 43086}, "l3": {"tick_count": 42621, "cur_room": 42626}};                 // level -> engine variables the status line shows
   const get = async name => {
     const r = await fetch(FILES[name]);
     if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
@@ -567,25 +583,39 @@ class Plus3 {
   // run 50 frames a second -- ten times that while the interrupts are off
   // (the disk loading) when Fast disk is on.
   const ENTER_AT = 110;
-  let module = null, roms = null, disk = null, draw = null, timer = 0, run = 0;
+  const LEVELS = {
+    l1: { title: 'Level 1 · the jungle · ZX Spectrum +3' },
+    l3: { title: 'Level 3 · Death Tower · ZX Spectrum +3' },
+  };
+  const levelLinks = [...document.querySelectorAll('.levels a')];
+  const levelFromHash = () => location.hash === '#l3' ? 'l3' : 'l1';
+  let currentLevel = levelFromHash();
+  let module = null, roms = null, disks = {}, draw = null, timer = 0, run = 0;
+  const showLevel = () => {
+    document.querySelector('h1 small').textContent = LEVELS[currentLevel].title;
+    for (const link of levelLinks) link.setAttribute('aria-current', link.id === currentLevel ? 'page' : 'false');
+  };
   const start = async () => {
     const me = ++run;
+    const level = currentLevel;
+    const syms = SYMS[level] || {};
     clearTimeout(timer);
     say('Loading the emulator…');
     try {
       module ??= await WebAssembly.compile(await get('plus3.wasm'));
       roms ??= await Promise.all([0, 1, 2, 3].map(i => get(`plus3-${i}.rom`)));
-      disk ??= await get('flashback-l1.dsk');
-    } catch (err) { say('Could not load the emulator: ' + (err?.message || err), true); return; }
+      disks[level] ??= await get(`flashback-${level}.dsk`);
+    } catch (err) { if (me === run) say('Could not load the emulator: ' + (err?.message || err), true); return; }
     if (me !== run) return;
     const m = await Plus3.create(module, roms);
-    m.insertDisk(0, disk);
+    if (me !== run) return;
+    m.insertDisk(0, disks[level]);
     machine = m;
     held = new Map(); down.clear();
     if (audio) m.setSampleRate(audio.ctx.sampleRate);
     const w = m.screenWidth, h = m.screenHeight - 1;    // (less the first line, whose border the core leaves as it was)
     try { draw ??= makeDisplay(w, h); } catch (err) { say('The display failed: ' + err.message, true); return; }
-    let frames = 0, last = performance.now(), owed = 0, started = false, shown = '';
+    let frames = 0, last = performance.now(), owed = 0, started = false, opening = false, shown = '';
     const show = text => { if (text !== shown) { say(text); shown = text; } };
     say('');
     const tick = () => {
@@ -593,7 +623,7 @@ class Plus3 {
       const now = performance.now();
       owed = Math.min(owed + (now - last) / 20, 4);
       last = now;
-      for (let extra = 0; owed >= 1 || (fastDisk && !m.iff1 && extra < 10);) {
+      for (let extra = 0; owed >= 1 || (fastDisk && !m.iff1 && m.i !== 0xbe && extra < 10);) {
         if (frames === ENTER_AT) m.setKey(6, 0x01, true);
         if (frames === ENTER_AT + 5) m.setKey(6, 0x01, false);
         m.runFrame();
@@ -602,15 +632,27 @@ class Plus3 {
         if (owed >= 1) owed--; else extra++;
       }
       draw(m.pixels().subarray(w));
+      if (!started && m.i === 0xbe) { opening = true; show('Opening movie'); }
+      else if (!started && opening) show('Loading level');
       if (!started && m.im === 2 && m.i === 0x5c) { started = true; canvas.focus({ preventScroll: true }); }
       if (started) {
-        const room = SYMS.cur_room !== undefined ? m.peek(SYMS.cur_room) : '?';
+        const room = syms.cur_room !== undefined ? m.peek(syms.cur_room) : '?';
         show(m.iff1 ? '' : `Reading room ${room} off the disk…`);
       }
       timer = setTimeout(tick, Math.max(1, 20 - (performance.now() - now)));
     };
+    canvas.scrollIntoView({ block: 'center' });
     timer = setTimeout(tick, 0);
   };
+  const setLevel = level => {
+    if (!LEVELS[level] || level === currentLevel) return;
+    currentLevel = level;
+    showLevel();
+    start();
+    canvas.focus({ preventScroll: true });
+  };
+  window.addEventListener('hashchange', () => setLevel(levelFromHash()));
+  showLevel();
   document.getElementById('restart').addEventListener('click', () => { start(); canvas.focus({ preventScroll: true }); });
   // fullscreen: the screen and the touch pad together; where the browser
   // will not make an element fullscreen (the iPhone) the page fills the
